@@ -1,0 +1,538 @@
+@font-face { font-family: "Aref Ruqaa"; src: url("fonts/aref-ruqaa-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Aref Ruqaa"; src: url("fonts/aref-ruqaa-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Amiri"; src: url("fonts/amiri-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Amiri"; src: url("fonts/amiri-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+
+html, body { margin: 0; min-height: 100%; }
+
+:root {
+    --wv-cream: #f8f1e4;
+    --wv-cream-deep: #efe2cd;
+    --wv-paper: #fffdf7;
+    --wv-ink: #1f3b2f;
+    --wv-ink-soft: #3c5748;
+    --wv-green: #2e5744;
+    --wv-gold: #b3914f;
+    --wv-gold-soft: rgb(179 145 79 / 0.42);
+    --wv-blush: #e8c3c6;
+}
+
+body {
+    background: var(--wv-cream);
+    -webkit-font-smoothing: antialiased;
+}
+
+.wv-page {
+    position: relative;
+    min-height: 100%;
+    overflow: hidden;
+    color: var(--wv-ink);
+    font-family: "Amiri", "Times New Roman", serif;
+    background: linear-gradient(180deg, #f9f2e6 0%, #f7efe1 42%, #f1e6d4 100%);
+    background-color: var(--wv-cream);
+}
+
+.wv-page::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0.5;
+    background-image: url("img/paper-grain.webp");
+    background-size: 256px 256px;
+    background-repeat: repeat;
+}
+
+.wv-florals {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.wv-floral {
+    position: absolute;
+    top: -4px;
+    width: clamp(94px, 25vw, 200px);
+    height: auto;
+    user-select: none;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 70%, transparent 97%), linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to bottom, #000 0%, #000 70%, transparent 97%), linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%);
+    mask-composite: intersect;
+}
+
+.wv-floral-start { right: -4px; }
+.wv-floral-end { left: -4px; transform: scaleX(-1); }
+.wv-floral-bottom { top: auto; bottom: -4px; transform: rotate(180deg); }
+.wv-floral-end.wv-floral-bottom { transform: rotate(180deg) scaleX(-1); }
+
+.wv-splash, .wv-invite { position: relative; z-index: 3; }
+
+/* ---------- opening screen ---------- */
+
+.wv-splash {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 72px clamp(24px, 7vw, 48px) 64px;
+}
+
+.wv-splash-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    max-width: 420px;
+}
+
+.is-animated .wv-splash-inner > * { animation: wvRise 900ms cubic-bezier(0.22, 0.7, 0.2, 1) both; }
+.is-animated .wv-splash-inner > *:nth-child(1) { animation-delay: 80ms; }
+.is-animated .wv-splash-inner > *:nth-child(2) { animation-delay: 220ms; }
+.is-animated .wv-splash-inner > *:nth-child(3) { animation-delay: 380ms; }
+.is-animated .wv-splash-inner > *:nth-child(4) { animation-delay: 560ms; }
+.is-animated .wv-splash-inner > *:nth-child(5) { animation-delay: 720ms; }
+
+.wv-eyebrow {
+    font-family: "Amiri", serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.28em;
+    color: var(--wv-gold);
+    text-transform: none;
+}
+
+.wv-names {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    margin: 4px 0 0;
+    font-weight: 700;
+}
+
+.wv-name {
+    font-family: "Amiri", "Aref Ruqaa", serif;
+    font-weight: 700;
+    font-size: clamp(42px, 12vw, 58px);
+    line-height: 1.32;
+    padding-bottom: 0.06em;
+    color: var(--wv-ink);
+}
+
+.wv-rings { width: clamp(64px, 17vw, 86px); height: auto; }
+.wv-rings-splash { margin: 10px 0 8px; }
+.wv-rings-main { margin: -2px 0 2px; }
+
+.wv-splash-date {
+    margin: 6px 0 0;
+    font-size: 17px;
+    letter-spacing: 0.06em;
+    color: var(--wv-ink-soft);
+}
+
+.wv-open {
+    position: relative;
+    margin-top: 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 50px;
+    padding: 0 30px;
+    border: 1px solid var(--wv-gold-soft);
+    border-radius: 999px;
+    background: rgb(255 253 247 / 0.75);
+    color: var(--wv-green);
+    font-family: "Amiri", serif;
+    font-weight: 700;
+    font-size: 17px;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgb(120 96 60 / 0.12);
+}
+
+.wv-open-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--wv-gold);
+}
+
+.wv-splash-hint {
+    margin: 4px 0 0;
+    font-size: 12.5px;
+    color: rgb(31 59 47 / 0.55);
+}
+
+/* ---------- the invitation ---------- */
+
+.wv-invite {
+    position: relative;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 46px 0 64px;
+}
+
+.wv-frame {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    bottom: 14px;
+    left: 14px;
+    border: 1px solid var(--wv-gold-soft);
+    border-radius: 4px;
+    pointer-events: none;
+}
+
+.wv-frame::after {
+    content: "";
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    bottom: 5px;
+    left: 5px;
+    border: 1px solid rgb(179 145 79 / 0.2);
+    border-radius: 2px;
+}
+
+.wv-hero {
+    position: relative;
+    text-align: center;
+    padding: 0 clamp(70px, 19vw, 112px);
+}
+
+.wv-bismillah {
+    margin: 0 0 14px;
+    font-size: 14px;
+    letter-spacing: 0.02em;
+    color: rgb(31 59 47 / 0.62);
+}
+
+.wv-lead {
+    margin: 12px 0 0;
+    font-size: 16px;
+    line-height: 1.9;
+    color: var(--wv-ink-soft);
+}
+
+.wv-block {
+    position: relative;
+    margin: 30px clamp(18px, 5vw, 34px) 0;
+    padding: 24px 20px;
+    text-align: center;
+    background: rgb(255 253 247 / 0.62);
+    border: 1px solid rgb(179 145 79 / 0.24);
+    border-radius: 12px;
+}
+
+.wv-sprig {
+    display: block;
+    width: 150px;
+    height: auto;
+    margin: 0 auto 10px;
+    opacity: 0.85;
+}
+
+.wv-weekday {
+    margin: 0;
+    font-size: 15px;
+    letter-spacing: 0.12em;
+    color: var(--wv-gold);
+}
+
+.wv-date {
+    margin: 2px 0 0;
+    font-family: "Aref Ruqaa", "Amiri", serif;
+    font-weight: 700;
+    font-size: clamp(26px, 7.4vw, 34px);
+    line-height: 1.5;
+    color: var(--wv-ink);
+}
+
+.wv-time {
+    margin: 2px 0 0;
+    font-size: 17px;
+    color: var(--wv-ink-soft);
+}
+
+.wv-section-title {
+    margin: 0 0 14px;
+    font-family: "Amiri", serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.2em;
+    color: var(--wv-gold);
+}
+
+.wv-section-note {
+    margin: -6px 0 16px;
+    font-size: 14.5px;
+    line-height: 1.8;
+    color: rgb(31 59 47 / 0.66);
+}
+
+.wv-countdown {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    direction: rtl;
+}
+
+.wv-count-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 10px 2px 8px;
+    background: rgb(255 253 247 / 0.85);
+    border: 1px solid rgb(179 145 79 / 0.28);
+    border-radius: 10px;
+}
+
+.wv-count-value {
+    font-family: "Amiri", serif;
+    font-weight: 700;
+    font-size: clamp(20px, 6vw, 26px);
+    line-height: 1.2;
+    color: var(--wv-green);
+    font-variant-numeric: tabular-nums;
+}
+
+.wv-count-label {
+    font-size: 11.5px;
+    color: rgb(31 59 47 / 0.6);
+}
+
+.wv-venue {
+    margin: 0;
+    font-family: "Aref Ruqaa", "Amiri", serif;
+    font-weight: 700;
+    font-size: clamp(24px, 6.6vw, 30px);
+    line-height: 1.6;
+    color: var(--wv-ink);
+}
+
+.wv-venue-note {
+    margin: 4px 0 18px;
+    font-size: 15px;
+    color: var(--wv-ink-soft);
+}
+
+.wv-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 0 22px;
+    border-radius: 999px;
+    border: 1px solid var(--wv-gold-soft);
+    background: rgb(255 253 247 / 0.9);
+    color: var(--wv-green);
+    font-family: "Amiri", serif;
+    font-weight: 700;
+    font-size: 15.5px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.wv-button-solid {
+    background: linear-gradient(180deg, #35604c 0%, #22402f 100%);
+    border-color: transparent;
+    color: #f8f1e2;
+    box-shadow: 0 8px 20px rgb(31 59 47 / 0.18);
+}
+
+.wv-button.is-disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.wv-icon { width: 18px; height: 18px; }
+
+.wv-field {
+    display: block;
+    margin: 0 0 12px;
+    text-align: start;
+}
+
+.wv-field-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    color: rgb(31 59 47 / 0.66);
+}
+
+.wv-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid rgb(179 145 79 / 0.38);
+    border-radius: 10px;
+    background: var(--wv-paper);
+    color: var(--wv-ink);
+    font-family: "Amiri", serif;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.wv-input::placeholder { color: rgb(31 59 47 / 0.35); }
+.wv-input:focus { outline: 2px solid rgb(46 87 68 / 0.35); outline-offset: 1px; }
+.wv-textarea { resize: vertical; min-height: 84px; }
+
+.wv-stepper {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid rgb(179 145 79 / 0.38);
+    border-radius: 999px;
+    background: var(--wv-paper);
+    overflow: hidden;
+}
+
+.wv-step {
+    width: 46px;
+    height: 44px;
+    border: 0;
+    background: transparent;
+    color: var(--wv-green);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.wv-step-value {
+    min-width: 54px;
+    text-align: center;
+    font-family: "Amiri", serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--wv-ink);
+}
+
+.wv-closing {
+    margin-top: 34px;
+    text-align: center;
+}
+
+.wv-thanks {
+    margin: 6px 0 0;
+    font-size: 16px;
+    color: var(--wv-ink-soft);
+}
+
+.wv-sign {
+    margin: 6px 0 0;
+    font-family: "Aref Ruqaa", "Amiri", serif;
+    font-weight: 700;
+    font-size: 22px;
+    color: var(--wv-ink);
+}
+
+.wv-sound {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--wv-gold-soft);
+    border-radius: 999px;
+    background: rgb(255 253 247 / 0.8);
+    color: var(--wv-ink-soft);
+    font-family: "Amiri", serif;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.wv-sound svg { width: 20px; height: 20px; }
+
+.wv-sound.is-compact {
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+    margin: 0;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.wv-hero-sound {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+@keyframes wvRise {
+    from { transform: translateY(18px); }
+    to { transform: translateY(0); }
+}
+
+.wv-rise {
+    animation: wvRise 900ms cubic-bezier(0.22, 0.7, 0.2, 1) both;
+}
+
+@media (min-width: 768px) {
+    .wv-floral { width: clamp(170px, 16vw, 215px); top: -22px; }
+    .wv-invite { padding-top: 56px; }
+    .wv-block { margin-inline: clamp(30px, 5vw, 56px); padding: 28px 26px; }
+    .wv-name { font-size: 66px; }
+}
+
+@media (min-width: 900px) {
+    .wv-floral-start { right: calc(50% - 550px); }
+    .wv-floral-end { left: calc(50% - 550px); }
+    .wv-name { font-size: 70px; }
+    .wv-splash-inner { max-width: 460px; }
+    .wv-splash { min-height: 640px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wv-rise,
+    .wv-splash-inner > * {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* ---------- standalone site ---------- */
+
+body { background: #f8f1e4; }
+
+.wv-page { min-height: 100vh; min-height: 100svh; }
+
+.wv-page.is-closed .wv-invite { display: none; }
+.wv-page.is-open .wv-splash { display: none; }
+.wv-page.is-closed .wv-floral-bottom { display: none; }
+.wv-page.is-open .wv-floral-bottom { display: block; }
+
+.wv-sound .wv-icon-on { display: none; }
+.wv-sound .wv-icon-off { display: inline; }
+.wv-sound.is-playing .wv-icon-on { display: inline; }
+.wv-sound.is-playing .wv-icon-off { display: none; }
+
+.wv-invite > .wv-hero, .wv-invite > .wv-block, .wv-invite > .wv-closing { opacity: 1; }
+.wv-page.is-animated.is-open .wv-invite > * { animation: wvRise 900ms cubic-bezier(0.22, 0.7, 0.2, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+    .wv-page.is-animated.is-open .wv-invite > * { animation: none; }
+}
+
+
+/* ---------- old-WebView safety net (added for in-app browsers) ---------- */
+/* If an animation never runs, or a keyframe engine stalls, content stays readable. */
+.wv-splash-inner > *,
+.wv-invite > * { opacity: 1; }
+@supports (animation: wvRise 1s linear) {
+    .wv-splash-inner > *,
+    .wv-invite > * { opacity: 1; }
+}
